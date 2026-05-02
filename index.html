@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kartikay Gaur — Automotive Photographer & Video Editor based in Delhi. Specialising in automotive, commercial and event photography.">
+<title>Kartikay Gaur — Automotive Photographer & Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@1,300;1,600&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & ROOT ── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --cherry:#dc143c;--cherry-dark:#8b0018;--cherry-glow:#ff2050;
+  --ink:#080808;--smoke:#0f0f0f;--ash:#161616;--card:#111111;
+  --bone:#f0ebe2;--chrome:#888480;--acid:#e8ff00;--white:#f8f8f6;
+}
+html{scroll-behavior:smooth;cursor:none;}
+body{
+  background:var(--ink);color:var(--bone);
+  font-family:'Space Mono',monospace;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeSpeed;
+}
+
+/* ── PERFORMANCE: will-change only where needed ── */
+.wcard img,.gitem img,.ride-card img,.event-card img,.strip-item img{
+  will-change:transform;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:2px;}
+::-webkit-scrollbar-track{background:var(--ink);}
+::-webkit-scrollbar-thumb{background:var(--cherry);}
+
+/* ── GRAIN (CSS only, no SVG fetch) ── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:8000;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  opacity:.35;mix-blend-mode:overlay;
+}
+
+/* ── CURSOR ── */
+#cur,#cur-ring{
+  position:fixed;pointer-events:none;border-radius:50%;
+  transform:translate(-50%,-50%);z-index:99999;
+}
+#cur{width:8px;height:8px;background:var(--cherry);transition:width .12s,height .12s,background .18s;}
+#cur-ring{width:34px;height:34px;border:1px solid rgba(220,20,60,.35);opacity:.6;transition:width .2s ease-out,height .2s ease-out;}
+body.hov #cur{width:18px;height:18px;background:var(--acid);}
+body.hov #cur-ring{width:56px;height:56px;opacity:.18;}
+body.click #cur{transform:translate(-50%,-50%) scale(.6);}
+
+/* ── LOADER ── */
+#loader{
+  position:fixed;inset:0;background:var(--ink);z-index:99998;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.8rem;
+  transition:opacity .6s ease,transform .6s ease;
+}
+#loader.done{opacity:0;pointer-events:none;transform:scale(1.03);}
+.loader-name{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,6vw,70px);
+  color:var(--bone);letter-spacing:.06em;overflow:hidden;
+}
+.loader-name span{display:inline-block;animation:lChar .85s cubic-bezier(.77,0,.18,1) both;}
+.loader-bar-wrap{width:240px;height:1px;background:#1c1c1c;overflow:hidden;}
+.loader-bar{height:100%;width:0%;background:var(--cherry);animation:lBar 2s cubic-bezier(.77,0,.18,1) .5s forwards;}
+.loader-sub{font-size:9px;letter-spacing:.5em;text-transform:uppercase;color:var(--chrome);animation:fUp .6s .5s both;}
+@keyframes lBar{to{width:100%;}}
+@keyframes lChar{from{transform:translateY(105%);}to{transform:translateY(0);}}
+@keyframes fUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem 5vw;
+  transition:background .4s,backdrop-filter .4s;
+}
+nav.scrolled{background:rgba(8,8,8,.92);backdrop-filter:blur(16px);border-bottom:1px solid #151515;}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.12em;color:var(--white);text-decoration:none;}
+.nav-logo span{color:var(--cherry);}
+.nav-links{display:flex;gap:2.2rem;}
+.nav-links a{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:rgba(240,235,226,.6);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent;transition:color .25s,border-color .25s;}
+.nav-links a:hover{color:var(--bone);border-color:var(--cherry);}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:0 5vw 5vh;position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 50% 55% at 68% 50%,rgba(220,20,60,.06) 0%,transparent 65%);
+}
+/* Subtle speedlines */
+.speedlines{position:absolute;inset:0;overflow:hidden;}
+.speedline{
+  position:absolute;left:-10%;height:1px;
+  background:linear-gradient(to right,transparent,rgba(220,20,60,.12),transparent);
+  animation:sLine 4s linear infinite;opacity:0;
+}
+@keyframes sLine{0%{left:-10%;opacity:0;}8%{opacity:.8;}88%{opacity:.2;}100%{left:110%;opacity:0;}}
+
+.hero-eyebrow{font-size:9px;letter-spacing:.55em;text-transform:uppercase;color:var(--cherry);margin-bottom:1.4rem;animation:fUp .9s .2s both;}
+.hero-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(62px,11.5vw,178px);
+  line-height:.86;animation:fUp .9s .32s both;
+}
+.hero-name .l1{display:block;color:var(--bone);}
+.hero-name .l2{display:block;-webkit-text-stroke:1.5px var(--cherry);color:transparent;position:relative;}
+.hero-name .l2::after{
+  content:attr(data-text);position:absolute;left:0;top:0;
+  color:var(--cherry);clip-path:polygon(0 0,0 0,0 100%,0 100%);
+  animation:reveal 1.1s 1s cubic-bezier(.77,0,.18,1) forwards;
+}
+@keyframes reveal{to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);}}
+
+.hero-tagline{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(14px,1.65vw,21px);line-height:1.75;
+  color:var(--chrome);max-width:480px;margin-top:1.6rem;
+  animation:fUp .9s .5s both;
+}
+.hero-bottom{
+  display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:flex-end;margin-top:3.5rem;
+  animation:fUp .9s .7s both;
+}
+.hero-stats{display:flex;gap:3rem;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--cherry);line-height:1;}
+.stat-lbl{font-size:8px;letter-spacing:.32em;text-transform:uppercase;color:var(--chrome);margin-top:3px;}
+.hero-scroll-wrap{display:flex;justify-content:center;}
+.hero-scroll{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:8px;letter-spacing:.4em;text-transform:uppercase;color:var(--chrome);animation:floatY 2.4s ease-in-out infinite;}
+.scroll-rod{width:1px;height:60px;background:linear-gradient(to bottom,var(--cherry),transparent);}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(9px);}}
+.hero-cta-wrap{display:flex;justify-content:flex-end;align-items:flex-end;}
+.btn-primary{
+  font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.12em;
+  text-decoration:none;color:var(--ink);background:var(--cherry);
+  padding:15px 38px;display:inline-block;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  transition:transform .22s;position:relative;overflow:hidden;
+}
+.btn-primary::before{content:'';position:absolute;inset:0;background:var(--acid);transform:translateX(-101%);transition:transform .38s cubic-bezier(.77,0,.18,1);}
+.btn-primary:hover::before{transform:translateX(0);}
+.btn-primary:hover{transform:translateY(-2px);}
+.btn-primary span{position:relative;z-index:1;}
+
+/* ── TICKER ── */
+.ticker{background:var(--cherry);padding:11px 0;overflow:hidden;white-space:nowrap;z-index:10;position:relative;}
+.ticker-inner{display:inline-block;animation:tick 26s linear infinite;}
+.ticker-inner span{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.2em;color:var(--bone);margin-right:2.5rem;}
+.ticker-inner span.dot{color:rgba(0,0,0,.35);font-size:22px;vertical-align:middle;margin-right:2.5rem;}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ── SECTION BASE ── */
+section{padding:8rem 5vw;position:relative;}
+.s-label{font-size:8px;letter-spacing:.55em;text-transform:uppercase;color:var(--cherry);margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem;}
+.s-label::before{content:'';display:block;width:24px;height:1px;background:var(--cherry);}
+.s-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(46px,6.5vw,100px);line-height:.88;margin-bottom:3rem;}
+.s-ghost{-webkit-text-stroke:1px rgba(240,235,226,.14);color:transparent;}
+
+/* ── HERO GRID ── */
+#work{background:var(--smoke);}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:68px;gap:2px;}
+.hg1{grid-column:1/8;grid-row:1/6;}.hg2{grid-column:8/13;grid-row:1/4;}
+.hg3{grid-column:8/11;grid-row:4/7;}.hg4{grid-column:11/13;grid-row:4/7;}
+.hg5{grid-column:1/5;grid-row:6/10;}.hg6{grid-column:5/9;grid-row:6/10;}
+.hg7{grid-column:9/13;grid-row:7/11;}.hg8{grid-column:1/6;grid-row:10/13;}
+.hg9{grid-column:6/9;grid-row:10/13;}
+
+.wcard{position:relative;overflow:hidden;background:var(--card);cursor:none;}
+.wcard img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.25,.46,.45,.94),filter .45s;filter:saturate(.7);}
+.wcard:hover img{transform:scale(1.055);filter:saturate(1.1);}
+.wcard-info{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,8,8,.92) 0%,transparent 55%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:1.3rem 1.5rem;opacity:0;transform:translateY(5px);
+  transition:opacity .35s,transform .35s;
+}
+.wcard:hover .wcard-info{opacity:1;transform:translateY(0);}
+.wcard-cat{font-size:7px;letter-spacing:.45em;text-transform:uppercase;color:var(--cherry);margin-bottom:.3rem;}
+.wcard-title{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--bone);line-height:1;}
+.wcard::after{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cherry);transition:width .38s cubic-bezier(.77,0,.18,1);}
+.wcard:hover::after{width:3px;}
+
+/* ── GALLERY ── */
+#gallery{background:var(--ash);}
+.filter-bar{display:flex;gap:.6rem;margin-bottom:2.2rem;flex-wrap:wrap;}
+.fbtn{
+  font-size:8px;letter-spacing:.3em;text-transform:uppercase;
+  border:1px solid #222;padding:8px 18px;background:none;
+  color:var(--chrome);cursor:none;transition:all .25s;
+}
+.fbtn.active,.fbtn:hover{border-color:var(--cherry);color:var(--bone);background:rgba(220,20,60,.07);}
+
+/* Masonry via CSS columns — no JS layout */
+.gallery-grid{columns:3;gap:2px;column-fill:balance;}
+.gitem{break-inside:avoid;margin-bottom:2px;position:relative;overflow:hidden;cursor:none;display:block;}
+.gitem img{width:100%;display:block;transition:transform .6s cubic-bezier(.25,.46,.45,.94),filter .4s;filter:saturate(.68);}
+.gitem:hover img{transform:scale(1.04);filter:saturate(1.08);}
+.gitem-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.85),transparent 50%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:1rem;}
+.gitem:hover .gitem-overlay{opacity:1;}
+.gitem-label{font-size:7px;letter-spacing:.35em;text-transform:uppercase;color:var(--bone);}
+.gitem::after{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cherry);transition:width .32s cubic-bezier(.77,0,.18,1);}
+.gitem:hover::after{width:3px;}
+.gitem.hidden{display:none;}
+
+/* ── LIGHTBOX ── */
+#lb{position:fixed;inset:0;background:rgba(6,6,6,.97);z-index:99990;display:none;align-items:center;justify-content:center;cursor:none;}
+#lb.open{display:flex;}
+#lb-img{max-width:88vw;max-height:86vh;object-fit:contain;display:block;}
+#lb-close{position:absolute;top:1.6rem;right:2rem;font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--bone);cursor:none;letter-spacing:.1em;transition:color .2s;}
+#lb-close:hover{color:var(--cherry);}
+#lb-prev,#lb-next{position:absolute;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--bone);cursor:none;transition:color .2s;user-select:none;padding:1rem;}
+#lb-prev{left:1rem;}#lb-next{right:1rem;}
+#lb-prev:hover,#lb-next:hover{color:var(--cherry);}
+#lb-caption{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:.38em;text-transform:uppercase;color:var(--chrome);white-space:nowrap;}
+#lb-counter{position:absolute;top:1.6rem;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:.35em;color:var(--chrome);}
+
+/* ── VIDEOS ── */
+#videos{background:var(--smoke);}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.video-card{background:var(--card);overflow:hidden;position:relative;}
+.video-card video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;}
+.video-card-info{padding:1.6rem 1.8rem;border-top:1px solid #181818;}
+.video-cat{font-size:7px;letter-spacing:.45em;text-transform:uppercase;color:var(--cherry);margin-bottom:.5rem;}
+.video-title{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--bone);line-height:1;margin-bottom:.5rem;}
+.video-desc{font-size:11px;color:var(--chrome);line-height:1.85;}
+.video-card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cherry);transition:width .38s cubic-bezier(.77,0,.18,1);}
+.video-card:hover::after{width:3px;}
+
+/* ── PHOTOGRAPHY ── */
+#photography{background:var(--ink);}
+.photo-intro{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(15px,1.75vw,21px);line-height:1.8;
+  color:var(--chrome);max-width:540px;margin-bottom:3.5rem;
+}
+.photo-events{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:2px;}
+.event-card{position:relative;overflow:hidden;cursor:none;aspect-ratio:3/4;background:var(--card);}
+.event-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.25,.46,.45,.94),filter .45s;filter:saturate(.6) brightness(.88);}
+.event-card:hover img{transform:scale(1.055);filter:saturate(.95) brightness(1);}
+.event-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.94) 0%,rgba(8,8,8,.08) 50%,transparent 75%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.8rem;}
+.event-tag{font-size:7px;letter-spacing:.45em;text-transform:uppercase;color:var(--cherry);margin-bottom:.4rem;}
+.event-name{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--bone);line-height:1;margin-bottom:.3rem;}
+.event-sub{font-size:8px;color:var(--chrome);letter-spacing:.3em;text-transform:uppercase;}
+.event-card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cherry);transition:width .38s cubic-bezier(.77,0,.18,1);}
+.event-card:hover::after{width:3px;}
+
+.photo-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin-top:2px;}
+.strip-item{aspect-ratio:2/3;overflow:hidden;cursor:none;background:var(--card);position:relative;}
+.strip-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.25,.46,.45,.94),filter .4s;filter:saturate(.6);}
+.strip-item:hover img{transform:scale(1.07);filter:saturate(1);}
+.strip-item::after{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cherry);transition:width .32s cubic-bezier(.77,0,.18,1);}
+.strip-item:hover::after{width:3px;}
+
+/* ── ABOUT ── */
+#about{display:grid;grid-template-columns:1fr 1.1fr;gap:8vw;align-items:start;background:var(--ash);}
+.about-frame-wrap{position:sticky;top:8rem;}
+.about-frame{aspect-ratio:2/3;background:var(--card);overflow:hidden;position:relative;}
+.about-frame::before{content:'';position:absolute;inset:12px;border:1px solid rgba(220,20,60,.4);z-index:2;pointer-events:none;}
+.about-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+.about-frame-blank{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;}
+.af-big{font-family:'Bebas Neue',sans-serif;font-size:68px;color:#181818;}
+.af-hint{font-size:8px;letter-spacing:.4em;text-transform:uppercase;color:#242424;}
+.bk{position:absolute;width:20px;height:20px;z-index:3;}
+.bk.tl{top:5px;left:5px;border-top:2px solid var(--acid);border-left:2px solid var(--acid);}
+.bk.tr{top:5px;right:5px;border-top:2px solid var(--acid);border-right:2px solid var(--acid);}
+.bk.bl{bottom:5px;left:5px;border-bottom:2px solid var(--acid);border-left:2px solid var(--acid);}
+.bk.br{bottom:5px;right:5px;border-bottom:2px solid var(--acid);border-right:2px solid var(--acid);}
+.about-available{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:8px;letter-spacing:.35em;text-transform:uppercase;color:var(--chrome);
+  border:1px solid #1e1e1e;padding:8px 16px;margin-bottom:2rem;
+}
+.avail-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+.about-right{padding-top:.5rem;}
+.about-pull{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(18px,2.1vw,26px);line-height:1.65;color:var(--bone);
+  border-left:2px solid var(--cherry);padding-left:1.8rem;margin-bottom:2.5rem;
+}
+.about-body{font-size:12px;line-height:2.1;color:var(--chrome);}
+.about-body p{margin-bottom:1.5rem;}
+.about-body strong{color:var(--bone);font-weight:400;}
+.divider{margin:2.2rem 0;height:1px;background:linear-gradient(to right,var(--cherry),transparent);}
+.skills-title{font-size:8px;letter-spacing:.5em;text-transform:uppercase;color:var(--chrome);margin-bottom:1rem;}
+.skills-list{display:flex;flex-wrap:wrap;gap:.5rem;}
+.skill-pill{
+  font-size:8px;letter-spacing:.22em;text-transform:uppercase;
+  border:1px solid #1e1e1e;padding:8px 14px;color:var(--chrome);
+  position:relative;overflow:hidden;transition:color .25s,border-color .25s;
+}
+.skill-pill::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cherry);transition:width .38s cubic-bezier(.77,0,.18,1);z-index:0;}
+.skill-pill:hover::before{width:100%;}
+.skill-pill:hover{color:var(--bone);border-color:var(--cherry);}
+.skill-pill span{position:relative;z-index:1;}
+
+/* ── SERVICES ── */
+#services{background:var(--smoke);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.service-card{background:var(--card);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background .3s;}
+.service-card:hover{background:#141414;}
+.service-num{font-family:'Bebas Neue',sans-serif;font-size:52px;color:#161616;line-height:1;margin-bottom:1.2rem;transition:color .3s;}
+.service-card:hover .service-num{color:rgba(220,20,60,.15);}
+.service-name{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--bone);line-height:1;margin-bottom:1rem;}
+.service-desc{font-size:11px;color:var(--chrome);line-height:1.9;}
+.service-card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cherry);transition:width .38s cubic-bezier(.77,0,.18,1);}
+.service-card:hover::after{width:3px;}
+
+/* ── RIDE ── */
+#ride{background:var(--cherry);overflow:hidden;position:relative;}
+.ride-bg-txt{
+  position:absolute;top:-1.5rem;left:-1rem;right:-1rem;
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(110px,18vw,260px);
+  color:rgba(0,0,0,.09);line-height:.85;pointer-events:none;
+  white-space:nowrap;overflow:hidden;
+  animation:bgDrift 32s linear infinite;
+}
+@keyframes bgDrift{from{transform:translateX(-2%);}to{transform:translateX(2%);}}
+#ride .s-label{color:rgba(0,0,0,.4);}#ride .s-label::before{background:rgba(0,0,0,.3);}
+#ride .s-title{color:var(--ink);}
+.ride-intro{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(14px,1.75vw,21px);line-height:1.8;color:rgba(0,0,0,.6);max-width:520px;margin-bottom:3.5rem;position:relative;z-index:1;}
+.ride-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;position:relative;z-index:1;}
+.ride-card{aspect-ratio:3/4;position:relative;overflow:hidden;cursor:none;background:var(--cherry-dark);}
+.ride-card:first-child{aspect-ratio:2/3;}
+.ride-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.25,.46,.45,.94),filter .45s;filter:saturate(.8);}
+.ride-card:hover img{transform:scale(1.06);filter:saturate(1.05);}
+.ride-info{position:absolute;bottom:0;left:0;right:0;padding:1.4rem;background:linear-gradient(to top,rgba(0,0,0,.82),transparent);transform:translateY(55px);transition:transform .38s cubic-bezier(.77,0,.18,1);}
+.ride-card:hover .ride-info{transform:translateY(0);}
+.ride-card-title{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--bone);}
+.ride-card-sub{font-size:8px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:.3rem;}
+
+/* ── BLAZE ── */
+.blaze{width:100%;height:2px;background:linear-gradient(to right,transparent,var(--cherry),var(--cherry-glow),var(--cherry),transparent);animation:blazeA 3.5s ease-in-out infinite;}
+@keyframes blazeA{0%,100%{opacity:.4;}50%{opacity:1;}}
+
+/* ── PROCESS ── */
+#process{background:var(--ash);}
+.process-list{border-top:1px solid #181818;}
+.pitem{display:grid;grid-template-columns:72px 1fr auto;gap:2.5rem;padding:3rem 0;border-bottom:1px solid #141414;align-items:start;transition:border-color .25s;}
+.pitem:hover{border-color:rgba(220,20,60,.25);}
+.p-num{font-family:'Bebas Neue',sans-serif;font-size:64px;color:#181818;line-height:1;transition:color .35s;}
+.pitem:hover .p-num{color:var(--cherry);}
+.p-title{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--bone);line-height:1;margin-bottom:.7rem;}
+.p-text{font-size:11px;line-height:1.95;color:var(--chrome);max-width:480px;}
+.p-tag{font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:var(--cherry);border:1px solid rgba(220,20,60,.25);padding:7px 12px;align-self:flex-start;white-space:nowrap;}
+
+/* ── CONTACT ── */
+#contact{min-height:72vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;background:var(--ink);text-align:center;}
+.contact-bg{position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 50% 100%,rgba(220,20,60,.06) 0%,transparent 60%);}
+.contact-inner{position:relative;z-index:1;}
+.contact-availability{font-size:8px;letter-spacing:.5em;text-transform:uppercase;color:var(--chrome);margin-bottom:1.4rem;display:flex;align-items:center;justify-content:center;gap:.8rem;}
+.contact-availability span{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 2s ease-in-out infinite;}
+.contact-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,9.5vw,140px);line-height:.88;margin-bottom:2.5rem;}
+.contact-big .la{display:block;-webkit-text-stroke:1px rgba(240,235,226,.15);color:transparent;}
+.contact-big .lb{display:block;color:var(--bone);}
+.contact-big .lc{display:block;color:var(--cherry);}
+.contact-email{display:inline-block;font-family:'Bebas Neue',sans-serif;font-size:clamp(16px,2.5vw,30px);letter-spacing:.06em;color:var(--bone);text-decoration:none;border-bottom:2px solid var(--cherry);padding-bottom:5px;margin-bottom:2.5rem;transition:color .25s;}
+.contact-email:hover{color:var(--cherry);}
+.socials{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;}
+.social-link{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--chrome);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:color .25s,border-color .25s;}
+.social-link:hover{color:var(--acid);border-color:var(--acid);}
+
+/* ── FOOTER ── */
+footer{background:var(--smoke);border-top:1px solid #141414;padding:1.8rem 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.1em;color:var(--bone);}
+.foot-logo span{color:var(--cherry);}
+.foot-copy{font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:#252525;}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .85s cubic-bezier(.25,.46,.45,.94),transform .85s cubic-bezier(.25,.46,.45,.94);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:.08s;}.rd2{transition-delay:.16s;}.rd3{transition-delay:.24s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .photo-events{grid-template-columns:1fr 1fr;}
+  .photo-strip{grid-template-columns:repeat(3,1fr);}
+  .services-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:900px){
+  #about{grid-template-columns:1fr;}
+  .about-frame-wrap{display:none;}
+  .hero-grid{grid-template-columns:1fr 1fr;grid-auto-rows:160px;}
+  .hg1,.hg2,.hg3,.hg4,.hg5,.hg6,.hg7,.hg8,.hg9{grid-column:auto;grid-row:auto;}
+  .ride-grid,.video-grid{grid-template-columns:1fr;}
+  .hero-bottom{grid-template-columns:1fr;}
+  .hero-scroll-wrap,.hero-cta-wrap{display:none;}
+  .gallery-grid{columns:2;}
+  nav{background:rgba(8,8,8,.92);backdrop-filter:blur(12px);}
+  .services-grid{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .gallery-grid{columns:1;}
+  .photo-events{grid-template-columns:1fr;}
+  .photo-strip{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-name">
+    <span style="animation-delay:.04s">K</span><span style="animation-delay:.09s">A</span><span style="animation-delay:.14s">R</span><span style="animation-delay:.19s">T</span><span style="animation-delay:.24s">I</span><span style="animation-delay:.29s">K</span><span style="animation-delay:.34s">A</span><span style="animation-delay:.39s">Y</span>&nbsp;<span style="animation-delay:.48s">G</span><span style="animation-delay:.53s">A</span><span style="animation-delay:.58s">U</span><span style="animation-delay:.63s">R</span>
+  </div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-sub">Automotive Photographer & Editor — Delhi</div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lb">
+  <div id="lb-close">✕ Close</div>
+  <div id="lb-counter"></div>
+  <div id="lb-prev">←</div>
+  <img id="lb-img" src="" alt="" loading="lazy">
+  <div id="lb-next">→</div>
+  <div id="lb-caption"></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">K<span>.</span>G</a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#videos">Video</a>
+    <a href="#photography">Events</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="speedlines" id="speedlines"></div>
+  <div style="position:relative;z-index:2;">
+    <div class="hero-eyebrow">Automotive Photographer & Video Editor — New Delhi, India</div>
+    <h1 class="hero-name">
+      <span class="l1">KARTIKAY</span>
+      <span class="l2" data-text="GAUR">GAUR</span>
+    </h1>
+    <p class="hero-tagline">Delivering high-end automotive photography and cinematic video production for brands, dealerships, and private clients across India.</p>
+  </div>
+  <div class="hero-bottom">
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">51+</div><div class="stat-lbl">Projects Completed</div></div>
+      <div class="stat"><div class="stat-num">3+</div><div class="stat-lbl">Years Experience</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-lbl">Attention to Detail</div></div>
+    </div>
+    <div class="hero-scroll-wrap"><div class="hero-scroll"><div class="scroll-rod"></div>Scroll</div></div>
+    <div class="hero-cta-wrap"><a href="#contact" class="btn-primary"><span>Hire Me</span></a></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Automotive Photography</span><span class="dot">✦</span>
+    <span>Video Production</span><span class="dot">✦</span>
+    <span>Color Grading</span><span class="dot">✦</span>
+    <span>Kartikay Gaur</span><span class="dot">✦</span>
+    <span>Ducati · Kawasaki · BMW · Aprilia · Suzuki</span><span class="dot">✦</span>
+    <span>Commercial · Editorial · Event</span><span class="dot">✦</span>
+    <span>New Delhi · India</span><span class="dot">✦</span>
+    <span>Automotive Photography</span><span class="dot">✦</span>
+    <span>Video Production</span><span class="dot">✦</span>
+    <span>Color Grading</span><span class="dot">✦</span>
+    <span>Kartikay Gaur</span><span class="dot">✦</span>
+    <span>Ducati · Kawasaki · BMW · Aprilia · Suzuki</span><span class="dot">✦</span>
+    <span>Commercial · Editorial · Event</span><span class="dot">✦</span>
+    <span>New Delhi · India</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ── SELECTED WORK ── -->
+<section id="work">
+  <div class="s-label reveal">Selected Work</div>
+  <h2 class="s-title reveal rd1">AUTOMOTIVE<br><span class="s-ghost">PORTFOLIO</span></h2>
+  <div class="hero-grid reveal rd2">
+
+    <div class="wcard hg1" data-lb="assets/images/automotive/S1KBLK-06826.jpg" data-cap="Suzuki GSX-R1000 · Automotive Photography">
+      <img src="assets/images/automotive/S1KBLK-06826.jpg" alt="Suzuki GSX-R1000" loading="lazy">
+      <div class="wcard-info"><div class="wcard-cat">Motorcycle · Superbike</div><div class="wcard-title">SUZUKI GSX-R1000</div></div>
+    </div>
+    <div class="wcard hg2" data-lb="assets/images/automotive/M4AK-0133.jpg" data-cap="BMW M4 · AK Customs · Automotive Photography">
+      <img src="assets/images/automotive/M4AK-0133.jpg" alt="BMW M4" loading="lazy">
+      <div class="wcard-info"><div class="wcard-cat">Car · Modified</div><div class="wcard-title">BMW M4 — AK CUSTOMS</div></div>
+    </div>
+    <div class="wcard hg3" data-lb="assets/images/automotive/tuono457-0941.jpg" data-cap="Aprilia Tuono 457 · Editorial">
+      <img src="assets/images/automotive/tuono457-0941.jpg" alt="Aprilia Tuono 457" loading="lazy">
+      <div class="wcard-info"><div class="wcard-cat">Motorcycle · Editorial</div><div class="wcard-title">APRILIA TUONO 457</div></div>
+    </div>
+    <div class="wcard hg4" data-lb="assets/images/automotive/V2959-0647.jpg" data-cap="Ducati Panigale V2 · Automotive Photography">
+      <img src="assets/images/automotive/V2959-0647.jpg" alt="Ducati Panigale V2" loading="lazy">
+      <div class="wcard-info"><div class="wcard-cat">Motorcycle · Ducati</div><div class="wcard-title">DUCATI PANIGALE V2</div></div>
+    </div>
+    <div class="wcard hg5" data-lb="assets/images/automotive/ZX6R-06823.jpg" data-cap="Kawasaki ZX-6R · Automotive Photography">
+      <img src="assets/images/automotive/ZX6R-06823.jpg" alt="Kawasaki ZX-6R" loading="lazy">
+      <div class="wcard-info"><div class="wcard-cat">Motorcycle · Kawasaki</div><div class="wcard-title">KAWASAKI ZX-6R</div></div>
+    </div>
+    <div class="wcard hg6" data-lb="assets/images/automotive/Kushaqhilltop2-0672.jpg" data-cap="Skoda Kushaq · Automotive Photography">
+      <img src="assets/images/automotive/Kushaqhilltop2-0672.jpg" alt="Skoda Kushaq" loading="lazy">
+      <div class="wcard-info"><div class="wcard-cat">Car · SUV</div><div class="wcard-title">SKODA KUSHAQ</div></div>
+    </div>
+    <div class="wcard hg7" data-lb="assets/images/automotive/CarbonS1k-0380.jpg" data-cap="Suzuki GSX-R1000 Carbon · Automotive Photography">
+      <img src="assets/images/automotive/CarbonS1k-0380.jpg" alt="Carbon S1K" loading="lazy">
+      <div class="wcard-info"><div class="wcard-cat">Motorcycle · Detail</div><div class="wcard-title">S1K — CARBON EDITION</div></div>
+    </div>
+    <div class="wcard hg8" data-lb="assets/images/automotive/stangg2-0857.jpg" data-cap="Ford Mustang · Night Photography">
+      <img src="assets/images/automotive/stangg2-0857.jpg" alt="Ford Mustang" loading="lazy">
+      <div class="wcard-info"><div class="wcard-cat">Car · Night</div><div class="wcard-title">FORD MUSTANG</div></div>
+    </div>
+    <div class="wcard hg9" data-lb="assets/images/automotive/beemertalesm2-0802.jpg" data-cap="BMW M2 · Automotive Photography">
+      <img src="assets/images/automotive/beemertalesm2-0802.jpg" alt="BMW M2" loading="lazy">
+      <div class="wcard-info"><div class="wcard-cat">Car · BMW</div><div class="wcard-title">BMW M2</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FULL GALLERY ── -->
+<section id="gallery">
+  <div class="s-label reveal">Full Portfolio</div>
+  <h2 class="s-title reveal rd1">ALL<br><span class="s-ghost">MACHINES</span></h2>
+  <div class="filter-bar reveal rd2">
+    <button class="fbtn active" data-filter="all">All</button>
+    <button class="fbtn" data-filter="bikes">Motorcycles</button>
+    <button class="fbtn" data-filter="cars">Cars</button>
+    <button class="fbtn" data-filter="rider">Rider</button>
+  </div>
+  <div class="gallery-grid reveal rd3">
+
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/S1KBLK-06826.jpg" data-cap="Suzuki GSX-R1000 · All Black"><img src="assets/images/automotive/S1KBLK-06826.jpg" alt="GSX-R1000" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">GSX-R1000 · All Black</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/S1K4K-06827.jpg" data-cap="Suzuki GSX-R1000 · Front"><img src="assets/images/automotive/S1K4K-06827.jpg" alt="GSX-R1000" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">GSX-R1000 · Front</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/CarbonS1k-0380.jpg" data-cap="GSX-R1000 · Carbon Edition"><img src="assets/images/automotive/CarbonS1k-0380.jpg" alt="Carbon S1K" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">GSX-R1000 · Carbon</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/gxr1krr-0870.jpg" data-cap="GSX-R1000RR"><img src="assets/images/automotive/gxr1krr-0870.jpg" alt="GSX-R1000RR" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">GSX-R1000RR</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/LimiBusa-06857.jpg" data-cap="Suzuki Hayabusa · Limited Edition"><img src="assets/images/automotive/LimiBusa-06857.jpg" alt="Hayabusa LE" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Hayabusa · Limited Edition</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/GoldBusa-06865.jpg" data-cap="Suzuki Hayabusa · Gold"><img src="assets/images/automotive/GoldBusa-06865.jpg" alt="Hayabusa Gold" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Hayabusa · Gold</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/675R-06869.jpg" data-cap="Triumph Daytona 675R"><img src="assets/images/automotive/675R-06869.jpg" alt="Daytona 675R" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Triumph Daytona 675R</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/V2959-0647.jpg" data-cap="Ducati Panigale V2"><img src="assets/images/automotive/V2959-0647.jpg" alt="Ducati V2" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Ducati Panigale V2</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/inforgedocti1-0796.jpg" data-cap="Ducati · Inforged"><img src="assets/images/automotive/inforgedocti1-0796.jpg" alt="Ducati Inforged" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Ducati · Inforged</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/ZX6R-06823.jpg" data-cap="Kawasaki ZX-6R"><img src="assets/images/automotive/ZX6R-06823.jpg" alt="ZX-6R" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Kawasaki ZX-6R</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/ZX6RLEO2-06832.jpg" data-cap="Kawasaki ZX-6R · Detail"><img src="assets/images/automotive/ZX6RLEO2-06832.jpg" alt="ZX-6R Detail" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Kawasaki ZX-6R · Detail</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/10rr-0826.jpg" data-cap="Honda CBR1000RR"><img src="assets/images/automotive/10rr-0826.jpg" alt="CBR1000RR" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Honda CBR1000RR</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/horifrontal-0776.jpg" data-cap="Bajaj Dominar · Urban"><img src="assets/images/automotive/horifrontal-0776.jpg" alt="Bajaj Dominar" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Bajaj Dominar · Urban</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/horirearshot-0791.jpg" data-cap="Bajaj Dominar · Rear"><img src="assets/images/automotive/horirearshot-0791.jpg" alt="Bajaj Dominar Rear" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Bajaj Dominar · Rear</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/HoriHott-0629.jpg" data-cap="Bajaj Dominar · Detail"><img src="assets/images/automotive/HoriHott-0629.jpg" alt="Bajaj Detail" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Bajaj Dominar · Detail</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/HoriHottness-0619.jpg" data-cap="Bajaj Dominar · Side"><img src="assets/images/automotive/HoriHottness-0619.jpg" alt="Bajaj Side" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Bajaj Dominar · Side</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/HoriHottyy-0606.jpg" data-cap="Bajaj Dominar · Close"><img src="assets/images/automotive/HoriHottyy-0606.jpg" alt="Bajaj Close" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Bajaj Dominar · Close</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/tuono457s-0973.jpg" data-cap="Aprilia Tuono 457 · Badge"><img src="assets/images/automotive/tuono457s-0973.jpg" alt="Tuono Badge" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Aprilia Tuono 457 · Badge</div></div></div>
+    <div class="gitem" data-cat="bikes" data-lb="assets/images/automotive/tuono457scs-0977.jpg" data-cap="Aprilia · Logo Detail"><img src="assets/images/automotive/tuono457scs-0977.jpg" alt="Aprilia Logo" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Aprilia · Logo Detail</div></div></div>
+
+    <div class="gitem" data-cat="cars" data-lb="assets/images/automotive/M4AK-0133.jpg" data-cap="BMW M4 · AK Customs"><img src="assets/images/automotive/M4AK-0133.jpg" alt="BMW M4" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">BMW M4 · AK Customs</div></div></div>
+    <div class="gitem" data-cat="cars" data-lb="assets/images/automotive/beemertalesm2-0802.jpg" data-cap="BMW M2 · Automotive"><img src="assets/images/automotive/beemertalesm2-0802.jpg" alt="BMW M2" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">BMW M2</div></div></div>
+    <div class="gitem" data-cat="cars" data-lb="assets/images/automotive/Kushaqhilltop2-0672.jpg" data-cap="Skoda Kushaq · Hilltop"><img src="assets/images/automotive/Kushaqhilltop2-0672.jpg" alt="Skoda Kushaq" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Skoda Kushaq · Hilltop</div></div></div>
+    <div class="gitem" data-cat="cars" data-lb="assets/images/automotive/m340iblurry-0839.jpg" data-cap="Mercedes · Showroom"><img src="assets/images/automotive/m340iblurry-0839.jpg" alt="Mercedes" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Mercedes · Showroom</div></div></div>
+    <div class="gitem" data-cat="cars" data-lb="assets/images/automotive/rs3rssss-0860.jpg" data-cap="Audi RS3 · Low Angle"><img src="assets/images/automotive/rs3rssss-0860.jpg" alt="Audi RS3" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Audi RS3 · Low Angle</div></div></div>
+    <div class="gitem" data-cat="cars" data-lb="assets/images/automotive/stangg2-0857.jpg" data-cap="Ford Mustang · Night"><img src="assets/images/automotive/stangg2-0857.jpg" alt="Ford Mustang" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Ford Mustang · Night</div></div></div>
+    <div class="gitem" data-cat="cars" data-lb="assets/images/automotive/zen1.666-0868.jpg" data-cap="Maruti Zen 1.6 · Night"><img src="assets/images/automotive/zen1.666-0868.jpg" alt="Zen 1.6" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Maruti Zen 1.6 · Night</div></div></div>
+    <div class="gitem" data-cat="cars" data-lb="assets/images/automotive/FronxBBS2-1199.jpg" data-cap="Hyundai Fronx · Modified"><img src="assets/images/automotive/FronxBBS2-1199.jpg" alt="Hyundai Fronx" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Hyundai Fronx · Modified</div></div></div>
+    <div class="gitem" data-cat="cars" data-lb="assets/images/automotive/CitySaitama-1181.jpg" data-cap="Street Automotive · City"><img src="assets/images/automotive/CitySaitama-1181.jpg" alt="City Street" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Street · City</div></div></div>
+    <div class="gitem" data-cat="cars" data-lb="assets/images/automotive/CitySaitama1-1207.jpg" data-cap="Street Automotive · Alt"><img src="assets/images/automotive/CitySaitama1-1207.jpg" alt="City Street Alt" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Street · Alternate Angle</div></div></div>
+
+    <div class="gitem" data-cat="rider" data-lb="assets/images/automotive/tuono457-0941.jpg" data-cap="Rider · Aprilia Tuono 457 · Sunset"><img src="assets/images/automotive/tuono457-0941.jpg" alt="Rider Sunset" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Aprilia Tuono 457 · Sunset</div></div></div>
+    <div class="gitem" data-cat="rider" data-lb="assets/images/automotive/tuono457scsss-0953.jpg" data-cap="Rider · Aprilia Helmet · Dusk"><img src="assets/images/automotive/tuono457scsss-0953.jpg" alt="Rider Portrait" loading="lazy"><div class="gitem-overlay"><div class="gitem-label">Rider · Dusk Portrait</div></div></div>
+  </div>
+</section>
+
+<!-- ── VIDEOS ── -->
+<section id="videos">
+  <div class="s-label reveal">Video Production</div>
+  <h2 class="s-title reveal rd1">CINEMATIC<br><span class="s-ghost">REELS</span></h2>
+  <div class="video-grid reveal rd2">
+    <div class="video-card">
+      <video src="assets/videos/Jam Night February-4.mp4" controls poster="assets/images/automotive/stangg2-0857.jpg" preload="none"></video>
+      <div class="video-card-info">
+        <div class="video-cat">Event · Live Music · Direction</div>
+        <div class="video-title">JAM NIGHT FEBRUARY</div>
+        <div class="video-desc">Full event video production for a live music night — direction, capture, edit, and color grade. Delivered as a broadcast-ready final cut.</div>
+      </div>
+    </div>
+    <div class="video-card">
+      <video src="assets/videos/Office Shoot Reel Final Color.mov" controls poster="assets/images/automotive/M4AK-0133.jpg" preload="none"></video>
+      <div class="video-card-info">
+        <div class="video-cat">Commercial · Color Graded · Final Cut</div>
+        <div class="video-title">COMMERCIAL SHOOT REEL</div>
+        <div class="video-desc">Commercial video production with full color grading pipeline. Conceived, shot, and delivered as a complete production — from brief to final export.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="blaze"></div>
+
+<!-- ── EVENT PHOTOGRAPHY ── -->
+<section id="photography">
+  <div class="s-label reveal">Event & Commercial</div>
+  <h2 class="s-title reveal rd1">EVENT<br><span class="s-ghost">PHOTOGRAPHY</span></h2>
+  <p class="photo-intro reveal rd2">Beyond automotive — Kartikay covers large-scale events, college fests, and commercial shoots with the same precision and cinematic approach applied to every machine he photographs.</p>
+  <div class="photo-events reveal rd3">
+    <div class="event-card" data-lb="assets/images/photography/DSC_0700.JPG" data-cap="Amifest 2025 · Event Photography">
+      <img src="assets/images/photography/DSC_0700.JPG" alt="Amifest 2025" loading="lazy">
+      <div class="event-overlay">
+        <div class="event-tag">College Fest · 2025</div>
+        <div class="event-name">AMIFEST 2025</div>
+        <div class="event-sub">Full Event Coverage</div>
+      </div>
+    </div>
+    <div class="event-card" data-lb="assets/images/photography/1.jpg" data-cap="NESS Autumn Gala · Event Photography">
+      <img src="assets/images/photography/1.jpg" alt="NESS Autumn Gala" loading="lazy">
+      <div class="event-overlay">
+        <div class="event-tag">Gala · Event</div>
+        <div class="event-name">NESS AUTUMN GALA</div>
+        <div class="event-sub">Full Event Coverage</div>
+      </div>
+    </div>
+    <div class="event-card" data-lb="assets/images/photography/2.jpg" data-cap="Party In Box · Event Photography">
+      <img src="assets/images/photography/2.jpg" alt="Party In Box" loading="lazy">
+      <div class="event-overlay">
+        <div class="event-tag">Nightlife · Commercial</div>
+        <div class="event-name">PARTY IN BOX</div>
+        <div class="event-sub">Full Event Coverage</div>
+      </div>
+    </div>
+  </div>
+  <div class="photo-strip reveal">
+    <div class="strip-item" data-lb="assets/images/photography/DSC_0700.JPG"><img src="assets/images/photography/DSC_0700.JPG" alt="" loading="lazy"></div>
+    <div class="strip-item" data-lb="assets/images/photography/DSC_0703.JPG"><img src="assets/images/photography/DSC_0703.JPG" alt="" loading="lazy"></div>
+    <div class="strip-item" data-lb="assets/images/photography/DSC_0710.JPG"><img src="assets/images/photography/DSC_0710.JPG" alt="" loading="lazy"></div>
+    <div class="strip-item" data-lb="assets/images/photography/DSC_0713.JPG"><img src="assets/images/photography/DSC_0713.JPG" alt="" loading="lazy"></div>
+    <div class="strip-item" data-lb="assets/images/photography/DSC_0739.JPG"><img src="assets/images/photography/DSC_0739.JPG" alt="" loading="lazy"></div>
+    <div class="strip-item" data-lb="assets/images/photography/DSC_0741.JPG"><img src="assets/images/photography/DSC_0741.JPG" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="s-label reveal">What I Offer</div>
+  <h2 class="s-title reveal rd1">SERVICES</h2>
+  <div class="services-grid reveal rd2">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Automotive Photography</div>
+      <div class="service-desc">Studio and location photography for motorcycles, cars, and modified vehicles. Delivered as high-resolution, print and digital-ready files — fully retouched and color corrected.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">Video Production & Editing</div>
+      <div class="service-desc">End-to-end video production — from pre-production planning through to final color grade and export. Reels, brand films, showroom walkthroughs, and event highlights.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">Event Photography</div>
+      <div class="service-desc">Comprehensive coverage of corporate events, brand activations, college fests, and private functions. Consistent, high-quality delivery within agreed timelines.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-name">Commercial & Editorial</div>
+      <div class="service-desc">Product photography and editorial work for brands requiring professional visual content — social media, advertising campaigns, and print media.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-name">Color Grading</div>
+      <div class="service-desc">Professional color grading for existing footage or photo libraries. Consistent look development across campaigns using DaVinci Resolve and Lightroom.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-name">Social Content Creation</div>
+      <div class="service-desc">Optimised photo and video content for Instagram, YouTube, and digital platforms — cut and formatted specifically for performance and visual impact.</div>
+    </div>
+  </div>
+</section>
+
+<div class="blaze"></div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div>
+    <div class="about-frame-wrap">
+      <div class="about-frame">
+        <div class="bk tl"></div><div class="bk tr"></div><div class="bk bl"></div><div class="bk br"></div>
+        <!-- PORTRAIT: replace the blank div below with:
+             <img src="assets/images/my_portrait.jpg" alt="Kartikay Gaur"> -->
+        <div class="about-frame-blank">
+          <div class="af-big">KG</div>
+          <div class="af-hint">assets/images/my_portrait.jpg</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="s-label reveal">About</div>
+    <h2 class="s-title reveal rd1">KARTIKAY<br>GAUR</h2>
+    <div class="about-available reveal rd2">
+      <span class="avail-dot"></span>Available for new projects
+    </div>
+    <div class="about-pull reveal rd2">"Precision in every frame. Consistency across every deliverable."</div>
+    <div class="about-body reveal rd3">
+      <p>Kartikay Gaur is a <strong>Delhi-based automotive photographer and video editor</strong> with over three years of experience working across motorcycles, performance cars, commercial shoots, and large-scale events.</p>
+      <p>His work spans the full production pipeline — from location scouting and lighting setup through to post-production, color grading, and final delivery. Clients receive <strong>broadcast-quality files on agreed timelines</strong>, with a clear and professional process from brief to delivery.</p>
+      <p>Kartikay has photographed and produced content for <strong>BMW, Ducati, Kawasaki, Suzuki, Aprilia, Skoda, Audi, Ford, and Hyundai</strong> vehicles, as well as event and commercial clients across Delhi NCR.</p>
+    </div>
+    <div class="divider"></div>
+    <div class="reveal">
+      <div class="skills-title">Software & Expertise</div>
+      <div class="skills-list">
+        <div class="skill-pill"><span>Adobe Lightroom</span></div>
+        <div class="skill-pill"><span>Premiere Pro</span></div>
+        <div class="skill-pill"><span>After Effects</span></div>
+        <div class="skill-pill"><span>DaVinci Resolve</span></div>
+        <div class="skill-pill"><span>Capture One</span></div>
+        <div class="skill-pill"><span>Color Grading</span></div>
+        <div class="skill-pill"><span>Automotive</span></div>
+        <div class="skill-pill"><span>Event Coverage</span></div>
+        <div class="skill-pill"><span>Motion Graphics</span></div>
+        <div class="skill-pill"><span>Commercial Video</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="blaze"></div>
+
+<!-- ── PROCESS ── -->
+<section id="process">
+  <div class="s-label reveal">Working With Me</div>
+  <h2 class="s-title reveal rd1">THE<br><span class="s-ghost">PROCESS</span></h2>
+  <div class="process-list">
+    <div class="pitem reveal">
+      <div class="p-num">01</div>
+      <div><div class="p-title">Brief & Consultation</div><p class="p-text">We discuss your project requirements, timeline, intended use, and creative direction. A clear brief results in a focused shoot and a final product that meets your objectives without unnecessary revisions.</p></div>
+      <div class="p-tag">Discovery</div>
+    </div>
+    <div class="pitem reveal rd1">
+      <div class="p-num">02</div>
+      <div><div class="p-title">Pre-Production</div><p class="p-text">Location scouting, timing for optimal light conditions, equipment preparation, and shot list confirmation. Every variable is accounted for before the shoot begins — so the shoot itself is focused entirely on execution.</p></div>
+      <div class="p-tag">Planning</div>
+    </div>
+    <div class="pitem reveal rd2">
+      <div class="p-num">03</div>
+      <div><div class="p-title">Production</div><p class="p-text">Precise, efficient execution on location or in studio. Every angle is considered, every frame is intentional. The goal is always to capture more than you need — so the edit has options and the selection process is straightforward.</p></div>
+      <div class="p-tag">Shoot</div>
+    </div>
+    <div class="pitem reveal rd3">
+      <div class="p-num">04</div>
+      <div><div class="p-title">Post-Production & Delivery</div><p class="p-text">Full retouching, color grading, and export to your required specifications. Delivered on schedule, in the formats you need, ready for print, digital, or broadcast use. No compromises at the finish line.</p></div>
+      <div class="p-tag">Delivery</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="contact-bg"></div>
+  <div class="contact-inner">
+    <div class="contact-availability reveal"><span></span>Currently available for new projects</div>
+    <div class="contact-big reveal rd1">
+      <span class="la">START A</span><span class="lb">PROJECT</span><span class="lc">TODAY.</span>
+    </div>
+    <a href="mailto:kartikay@email.com" class="contact-email reveal rd2">kartikay@email.com</a>
+    <div class="socials reveal rd3">
+      <a href="#" class="social-link">Instagram</a>
+      <a href="#" class="social-link">YouTube</a>
+      <a href="#" class="social-link">Behance</a>
+      <a href="#" class="social-link">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">K<span>.</span>G</div>
+  <div class="foot-copy">© 2025 Kartikay Gaur · Automotive Photographer & Editor · New Delhi</div>
+  <div class="foot-copy" style="color:#181818;">Available for projects across India</div>
+</footer>
+
+<script>
+// ── CURSOR (rAF-based, smooth) ──
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';},{passive:true});
+(function animRing(){
+  rx+=(mx-rx)*.1;ry+=(my-ry)*.1;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+const hovers='a,button,.wcard,.gitem,.ride-card,.skill-pill,.fbtn,.social-link,.pitem,.event-card,.strip-item,.video-card,.service-card,.btn-primary';
+document.querySelectorAll(hovers).forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'),{passive:true});
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'),{passive:true});
+});
+document.addEventListener('mousedown',()=>document.body.classList.add('click'),{passive:true});
+document.addEventListener('mouseup',()=>document.body.classList.remove('click'),{passive:true});
+
+// ── LOADER ──
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('done'),2200);});
+
+// ── NAV ──
+const navEl=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  navEl.classList.toggle('scrolled',window.scrollY>60);
+},{passive:true});
+
+// ── HERO PARALLAX (passive) ──
+const heroName=document.querySelector('.hero-name');
+window.addEventListener('scroll',()=>{
+  if(heroName)heroName.style.transform=`translateY(${window.scrollY*.18}px)`;
+},{passive:true});
+
+// ── SPEEDLINES ──
+const sl=document.getElementById('speedlines');
+for(let i=0;i<12;i++){
+  const l=document.createElement('div');l.className='speedline';
+  l.style.cssText=`top:${Math.random()*100}%;width:${100+Math.random()*180}px;animation-delay:${Math.random()*7}s;animation-duration:${3+Math.random()*2.5}s;`;
+  sl.appendChild(l);
+}
+
+// ── REVEAL (IntersectionObserver) ──
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+// ── FILTER ──
+document.querySelectorAll('.fbtn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    const f=this.dataset.filter;
+    document.querySelectorAll('.gitem').forEach(item=>{
+      item.classList.toggle('hidden',f!=='all'&&item.dataset.cat!==f);
+    });
+  });
+});
+
+// ── LIGHTBOX ──
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),
+      lbCap=document.getElementById('lb-caption'),lbCounter=document.getElementById('lb-counter');
+let lbImages=[],lbCurrent=0;
+
+function openLb(images,idx){
+  lbImages=images;lbCurrent=((idx%images.length)+images.length)%images.length;
+  lbImg.src=lbImages[lbCurrent].src;
+  lbCap.textContent=lbImages[lbCurrent].cap||'';
+  lbCounter.textContent=(lbCurrent+1)+' / '+lbImages.length;
+  lb.classList.add('open');document.body.style.overflow='hidden';
+}
+function navLb(dir){
+  lbCurrent=((lbCurrent+dir)+lbImages.length)%lbImages.length;
+  lbImg.src=lbImages[lbCurrent].src;
+  lbCap.textContent=lbImages[lbCurrent].cap||'';
+  lbCounter.textContent=(lbCurrent+1)+' / '+lbImages.length;
+}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
+
+// Gallery
+document.querySelectorAll('.gitem').forEach(item=>{
+  item.addEventListener('click',()=>{
+    const vis=[...document.querySelectorAll('.gitem:not(.hidden)')];
+    openLb(vis.map(i=>({src:i.dataset.lb,cap:i.dataset.cap})),vis.indexOf(item));
+  });
+});
+// Wcard
+document.querySelectorAll('.wcard[data-lb]').forEach(card=>{
+  card.addEventListener('click',()=>openLb([{src:card.dataset.lb,cap:card.dataset.cap}],0));
+});
+// Event cards
+document.querySelectorAll('.event-card[data-lb]').forEach(card=>{
+  card.addEventListener('click',()=>openLb([{src:card.dataset.lb,cap:card.dataset.cap}],0));
+});
+// Strip
+document.querySelectorAll('.strip-item').forEach((item,i,all)=>{
+  item.addEventListener('click',()=>openLb([...all].map(s=>({src:s.dataset.lb,cap:''})),i));
+});
+
+document.getElementById('lb-close').addEventListener('click',closeLb);
+document.getElementById('lb-prev').addEventListener('click',()=>navLb(-1));
+document.getElementById('lb-next').addEventListener('click',()=>navLb(1));
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowLeft')navLb(-1);
+  if(e.key==='ArrowRight')navLb(1);
+});
+</script>
+</body>
+</html>
